@@ -8,7 +8,7 @@ inputs:
   workflow-dir:
     description: 'Path to the Alfred workflow directory. Must contain info.plist.'
     required: false
-    default: 'workflow'
+    default: 'Workflow'
   output-path:
     description: 'Output file path. If empty, defaults to <name>.alfredworkflow in the current working directory, where <name> comes from info.plist.'
     required: false
