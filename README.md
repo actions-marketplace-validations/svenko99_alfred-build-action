@@ -73,6 +73,17 @@ my-alfred-workflow/
 └── README.md
 ```
 
+## Local development
+
+The `workflow/` directory is the source of truth. Symlink it into Alfred's preferences so edits are live in Alfred without a build step:
+
+```bash
+ln -s "$(pwd)/workflow" \
+  "$HOME/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows/user.workflow.<UUID>"
+```
+
+Replace `<UUID>` with the bundle's UUID (any unique value for a new workflow; match the existing folder name if migrating one Alfred already knows about). `prefs.plist` is written by Alfred at runtime — gitignore it.
+
 ## License
 
 MIT
