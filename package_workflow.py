@@ -73,6 +73,8 @@ def main() -> None:
         for path in sorted(workflow_dir.rglob("*")):
             if path.is_dir():
                 continue
+            if path.name == ".DS_Store":
+                continue
             rel = path.relative_to(workflow_dir).as_posix()
             if rel == "info.plist" or rel == "prefs.plist":
                 continue
