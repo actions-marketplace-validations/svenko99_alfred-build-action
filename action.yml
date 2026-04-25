@@ -1,0 +1,39 @@
+name: 'Build Alfred Workflow'
+description: 'Package a directory into a distributable .alfredworkflow file (zips contents, blanks variablesdontexport, drops prefs.plist).'
+branding:
+  icon: 'package'
+  color: 'purple'
+
+inputs:
+  workflow-dir:
+    description: 'Path to the Alfred workflow directory. Must contain info.plist.'
+    required: false
+    default: 'workflow'
+  output-path:
+    description: 'Output file path. If empty, defaults to <name>.alfredworkflow in the current working directory, where <name> comes from info.plist.'
+    required: false
+    default: ''
+
+outputs:
+  workflow-file:
+    description: 'Path to the generated .alfredworkflow file.'
+    value: ${{ steps.build.outputs.workflow-file }}
+  workflow-name:
+    description: 'Workflow name read from info.plist.'
+    value: ${{ steps.build.outputs.workflow-name }}
+  version:
+    description: 'Version string from info.plist (empty if unset).'
+    value: ${{ steps.build.outputs.version }}
+  bundleid:
+    description: 'Bundle identifier from info.plist (empty if unset).'
+    value: ${{ steps.build.outputs.bundleid }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: build
+      shell: bash
+      env:
+        INPUT_WORKFLOW_DIR: ${{ inputs.workflow-dir }}
+        INPUT_OUTPUT_PATH: ${{ inputs.output-path }}
+      run: python3 "${{ github.action_path }}/package_workflow.py"
