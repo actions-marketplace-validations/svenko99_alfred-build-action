@@ -2,7 +2,7 @@
 
 A GitHub Action that packages an [Alfred](https://www.alfredapp.com/) workflow directory into a distributable `.alfredworkflow` file.
 
-It does what the [official packaging guide](https://www.alfredforum.com/topic/9873-how-to-package-workflows-via-the-command-line/) recommends: zips the workflow contents, blanks any variables listed in `variablesdontexport`, and excludes `prefs.plist`. Runs on `ubuntu-latest` (no macOS runner needed).
+It does what the [official packaging guide](https://www.alfredforum.com/topic/9873-how-to-package-workflows-via-the-command-line/) recommends: zips the workflow contents, blanks any variables listed in `variablesdontexport`, and excludes `prefs.plist`. Runs on `ubuntu-latest`.
 
 ## Usage
 
